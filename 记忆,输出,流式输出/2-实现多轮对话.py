@@ -11,7 +11,7 @@ class MultTurnChat:
        self.chat_history = []
 
        if system_prompt:
-           self.chat_history.append({"role":"system","content":"system_prompt"})
+           self.chat_history.append({"role":"system","content":system_prompt})
 
     def add_user_message(self,message:str):
 

@@ -19,7 +19,7 @@ def chat(user_input):
 
     # 2. 调用API，发送完整历史
     response = Generation.call(
-        model='qwen-flash',
+        model='qwen-max',
         messages=messages,  # 发送所有历史消息
         result_format='message'
     )
@@ -52,7 +52,7 @@ response3 = chat("我今年多大？")
 print(f"AI: {response3}\n")
 
 # 第4轮对话
-response4 = chat("我的爱好是什么？")
+response4 = chat("我的爱好是什么？和你是什么模型")
 print(f"AI: {response4}\n")
 
 # 查看完整的消息历史

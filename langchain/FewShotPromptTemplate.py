@@ -23,8 +23,8 @@ few_shot_prompt = FewShotPromptTemplate(
 
 )
 #4,调用
-prompt_text = few_shot_prompt.format(word="悲伤")
-print(prompt_text)
+# prompt_text = few_shot_prompt.format(word="悲伤")
+# print(prompt_text)
 
 llm = Tongyi(model="qwen-plus")
 chain = few_shot_prompt | llm

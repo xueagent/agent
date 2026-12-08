@@ -1,0 +1,1 @@
+INTENT_RECOGNIZE_MODEL = "qwen-plus"

@@ -1,7 +1,7 @@
 from typing import Dict, List
 from langchain_community.chat_models import ChatTongyi
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
-from langchain_core.output_parsers import StrOutParser
+from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 #会话摘要
 _summary_store: Dict[str,str] = {}
@@ -11,7 +11,7 @@ _unsummarized_count: Dict[str,int] = {}
 
 SUMMARY_BATCH_SIZE = 12
 
-str_out_parser = StrOutParser()
+str_out_parser = StrOutputParser()
 
 class SummaryManager:
     def __init__(self,chat_session_id:str) -> None:
@@ -40,7 +40,7 @@ class SummaryManager:
     def reset_unsummarized_count(self):
         """重置未摘要数量"""
         _unsummarized_count[self.chat_session_id] = 0
-    def should_summarize(self) -> bool:
+    def should_trigger_summary(self) -> bool:
         """是否需要摘要"""
         return self.get_unsummarized_count() >= SUMMARY_BATCH_SIZE
 
